@@ -1,0 +1,10 @@
+build/
+shots/
+dist/*.dll
+dist/*/
+*.log
+*.err
+*.obj
+*.cmake
+CMakeCache.txt
+CMakeFiles/

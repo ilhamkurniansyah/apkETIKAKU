@@ -56,7 +56,7 @@ const QVector<Category> &categories()
         makeCategory("digital", "Etika Digital", "Jejak yang kamu tinggalkan di layar.",
                      QColor(0xEC, 0xEF, 0xFB), QColor(0x3B, 0x4C, 0xA8)),
         makeCategory("akademik", "Etika Akademik", "Belajar jujur, tumbuh sungguhan.",
-                     QColor(0xFD, 0xEE, 0xDE), QColor(0xC2, 0x6A, 0x1C)),
+                     QColor(0xFD, 0xEE, 0xDE), QColor(0x9E, 0x54, 0x10)),
         makeCategory("fasilitas", "Fasilitas Umum", "Ruang yang kita pakai bersama.",
                      QColor(0xF1, 0xEC, 0xFB), QColor(0x6D, 0x4E, 0xA8)),
         makeCategory("berkendara", "Berkendara", "Tertib di jalan, selamat bersama.",

@@ -108,16 +108,16 @@ QWidget *streakCard()
     auto *copy = new QVBoxLayout();
     copy->setContentsMargins(0, 0, 0, 0);
     copy->setSpacing(Theme::px(3));
-    copy->addWidget(labelled(QStringLiteral("Streak saat ini"), Type::Tiny, QFont::Bold, Tok::Mint()));
+    copy->addWidget(labelled(QStringLiteral("Streak saat ini"), Type::Tiny, QFont::Bold, QColor(0x5E, 0xE0, 0xB8)));
     auto *big = row(8);
     big->addWidget(text(QString::number(State::instance().streak()), Type::Display,
-                          QFont::ExtraBold, Qt::white));
+                        QFont::ExtraBold, Qt::white));
     auto *unit = new QVBoxLayout();
     unit->setContentsMargins(0, 0, 0, 0);
     unit->setSpacing(0);
     unit->addStretch(1);
     unit->addWidget(text(QStringLiteral("hari berturut-turut"), Type::Small, QFont::Medium,
-                          QColor(0xC6, 0xD6, 0xE6)));
+                         QColor(0xC6, 0xD6, 0xE6)));
     unit->addStretch(1);
     big->addLayout(unit);
     big->addStretch(1);
@@ -127,8 +127,8 @@ QWidget *streakCard()
 
     auto *week = row(8);
     const QStringList labels = {QStringLiteral("S"), QStringLiteral("S"), QStringLiteral("R"),
-                                 QStringLiteral("K"), QStringLiteral("J"), QStringLiteral("S"),
-                                 QStringLiteral("S")};
+                                QStringLiteral("K"), QStringLiteral("J"), QStringLiteral("S"),
+                                QStringLiteral("S")};
     const int doneCount = qMin(5, State::instance().streak());
     for (int i = 0; i < labels.size(); ++i) {
         auto *day = new QWidget();
@@ -140,20 +140,20 @@ QWidget *streakCard()
         dot->setFixedSize(Theme::px(26), Theme::px(26));
         const bool done = i < doneCount;
         dot->setStyleSheet(QStringLiteral("background: %1; border-radius: 13px;")
-                                .arg(done ? Tok::Mint().name()
-                                          : QStringLiteral("rgba(255,255,255,0.14)")));
+                               .arg(done ? Tok::Mint().name()
+                                         : QStringLiteral("rgba(255,255,255,0.14)")));
         dot->setAttribute(Qt::WA_StyledBackground, true);
         box->addWidget(dot, 0, Qt::AlignHCenter);
         auto *label = text(labels.at(i), Type::Tiny, QFont::Medium,
-                            done ? Tok::Mint() : QColor(0x9F, 0xB4, 0xC8));
+                           done ? QColor(0x5E, 0xE0, 0xB8) : QColor(0x9F, 0xB4, 0xC8));
         box->addWidget(label, 0, Qt::AlignHCenter);
         week->addWidget(day, 1);
     }
     card->body()->addLayout(week);
 
     QLabel *note = text(QStringLiteral("%1 hari lagi untuk mencapai rekor sembilan hari.")
-                             .arg(qMax(0, 9 - State::instance().streak())),
-                         Type::Small, QFont::Normal, QColor(0xC6, 0xD6, 0xE6));
+                            .arg(qMax(0, 9 - State::instance().streak())),
+                        Type::Small, QFont::Normal, QColor(0xC6, 0xD6, 0xE6));
     note->setWordWrap(true);
     card->body()->addWidget(note);
     return card;
@@ -283,7 +283,7 @@ QWidget *tantangan(const Router &router)
 
     auto *listHead = row(10);
     listHead->addWidget(text(QStringLiteral("Tantangan hari ini"), Type::Headline, QFont::Bold,
-                               Tok::Ink()), 1);
+                             Tok::Ink()), 1);
     int todayDone = 0;
     int todayPoints = 0;
     for (int i = 0; i < 3 && i < Data::challenges().size(); ++i) {
@@ -364,10 +364,10 @@ QWidget *tantangan(const Router &router)
         for (int i = 0; i < Data::challenges().size(); ++i)
             if (State::instance().challengeDone(i))
                 lines << QStringLiteral("• %1 (+%2)").arg(Data::challenges().at(i).title)
-                                 .arg(Data::challenges().at(i).reward);
+                             .arg(Data::challenges().at(i).reward);
         QMessageBox::information(nullptr, QStringLiteral("Jejak kebiasaan"),
                                  lines.isEmpty() ? QStringLiteral("Belum ada tantangan selesai.")
-                                                     : lines.join(QLatin1Char('\n')));
+                                                 : lines.join(QLatin1Char('\n')));
     });
     history->body()->addWidget(allHistory, 0, Qt::AlignLeft);
     right->addWidget(history);
@@ -389,9 +389,9 @@ QWidget *tantangan(const Router &router)
     closingCopy->setContentsMargins(0, 0, 0, 0);
     closingCopy->setSpacing(Theme::px(4));
     closingCopy->addWidget(text(QStringLiteral("Perjalanan baikmu, terlihat di sini."),
-                                  Type::Headline, QFont::Bold, Tok::Ink()));
+                                Type::Headline, QFont::Bold, Tok::Ink()));
     closingCopy->addWidget(body(QStringLiteral("Poin dan streak bukan tujuan akhir — hanya cara "
-                                                 "mengingat kebiasaan yang kamu bangun.")));
+                                               "mengingat kebiasaan yang kamu bangun.")));
     closingRow->addLayout(closingCopy, 1);
     auto *toPoin = new PrimaryButton(QStringLiteral("Lihat pencapaian"));
     QObject::connect(toPoin, &QAbstractButton::clicked, toPoin, [router] { router.go(Page::Poin); });
@@ -436,7 +436,7 @@ QWidget *poin(const Router &router)
     big->addWidget(text(QString::number(State::instance().points()), Type::Display,
                         QFont::ExtraBold, Tok::Ink()));
     big->addWidget(meta(QStringLiteral("peringkat %1 dari 240")
-                        .arg(State::instance().leaderRank())));
+                            .arg(State::instance().leaderRank())));
     totalsRow->addLayout(big, 3);
 
     auto *level = new QVBoxLayout();
@@ -458,8 +458,8 @@ QWidget *poin(const Router &router)
     levelBar->setColors(Tok::Gold(), QColor(0xF1, 0xE6, 0xCB));
     level->addWidget(levelBar);
     level->addWidget(meta(QStringLiteral("%1 poin lagi menuju Level %2")
-                          .arg(400 - State::instance().points() % 400)
-                          .arg(State::instance().level() + 1)));
+                              .arg(400 - State::instance().points() % 400)
+                              .arg(State::instance().level() + 1)));
     totalsRow->addLayout(level, 3);
 
     auto *statBox = new QVBoxLayout();
@@ -470,7 +470,7 @@ QWidget *poin(const Router &router)
         {State::instance().lessonsCompleted(), QStringLiteral("Materi selesai")},
         {State::instance().quizzesCompleted(), QStringLiteral("Kuis dikerjakan")},
         {State::instance().challengesCompleted(), QStringLiteral("Tantangan")},
-    };
+        };
     for (const auto &m : minis) {
         auto *line = row(10);
         line->addWidget(text(QString::number(m.value), Type::Headline, QFont::Bold, Tok::Ink()));
@@ -516,13 +516,13 @@ QWidget *poin(const Router &router)
         }
         auto *top = row(10);
         top->addWidget(new IconBadge(a.secret ? Icon::Lock : (a.unlocked ? Icon::Star : Icon::Lock),
-                                      a.unlocked ? Tok::WarnSoft() : QColor(0xEC, 0xF1, 0xF6),
-                                      a.unlocked ? Tok::Gold() : Tok::InkFaint(), 34));
+                                     a.unlocked ? Tok::WarnSoft() : QColor(0xEC, 0xF1, 0xF6),
+                                     a.unlocked ? Tok::Gold() : Tok::InkFaint(), 34));
         top->addStretch(1);
         top->addWidget(labelled(a.unlocked ? QStringLiteral("Terbuka")
-                                       : QStringLiteral("Terkunci"),
-                              Type::Tiny, QFont::Bold,
-                              a.unlocked ? Tok::Mint() : Tok::InkFaint()), 0, Qt::AlignVCenter);
+                                           : QStringLiteral("Terkunci"),
+                                Type::Tiny, QFont::Bold,
+                                a.unlocked ? Tok::Mint() : Tok::InkFaint()), 0, Qt::AlignVCenter);
         card->body()->addLayout(top);
         QLabel *title = text(a.title, Type::Subhead, QFont::Bold,
                              a.unlocked ? Tok::Ink() : Tok::InkMuted());
@@ -558,10 +558,10 @@ QWidget *poin(const Router &router)
     noteCopy->setContentsMargins(0, 0, 0, 0);
     noteCopy->setSpacing(Theme::px(3));
     noteCopy->addWidget(text(QStringLiteral("Poin datang dari proses"),
-                               Type::Subhead, QFont::Bold, Qt::white));
+                             Type::Subhead, QFont::Bold, Qt::white));
     QLabel *noteBody = text(QStringLiteral("Tidak ada cara cepat di sini. Poin bertambah setiap kali "
-                                            "kamu benar-benar membaca, mencoba, dan mengulang."),
-                              Type::Small, QFont::Normal, QColor(0xC6, 0xD6, 0xE6));
+                                           "kamu benar-benar membaca, mencoba, dan mengulang."),
+                            Type::Small, QFont::Normal, QColor(0xC6, 0xD6, 0xE6));
     noteBody->setWordWrap(true);
     noteCopy->addWidget(noteBody);
     noteRow->addLayout(noteCopy, 1);
@@ -626,7 +626,7 @@ QWidget *leaderboard(const Router &router)
     firstCopy->addWidget(text(leaders.at(0).name, Type::Subhead, QFont::Bold, Tok::Ink()));
     firstCopy->addWidget(meta(leaders.at(0).level));
     firstCopy->addWidget(text(QStringLiteral("%1 poin").arg(leaders.at(0).points), Type::Small,
-                                QFont::Bold, Tok::Gold()));
+                              QFont::Bold, Tok::Gold()));
     firstTop->addLayout(firstCopy, 1);
     first->body()->addLayout(firstTop);
     podiumRow->addWidget(first, 2);
@@ -682,7 +682,7 @@ QWidget *leaderboard(const Router &router)
         auto *line = row(12);
         line->setContentsMargins(Theme::px(12), Theme::px(11), Theme::px(12), Theme::px(11));
         auto *rankBox = new QLabel(row_.rank <= 3 ? QStringLiteral("★")
-                                                   : QString::number(row_.rank));
+                                                  : QString::number(row_.rank));
         rankBox->setFont(Theme::font(Type::Small, QFont::Bold));
         rankBox->setFixedSize(Theme::px(28), Theme::px(28));
         rankBox->setAlignment(Qt::AlignCenter);
@@ -733,7 +733,7 @@ QWidget *leaderboard(const Router &router)
     auto *noteRow = row(12);
     noteRow->addWidget(new IconBadge(Icon::Info, Tok::SkySoft(), Tok::Sky(), 30));
     noteRow->addWidget(muted(QStringLiteral("Peringkat dihitung dari poin yang benar-benar "
-                                      "dikerjakan bulan ini, bukan dari lama bermain.")), 1);
+                                            "dikerjakan bulan ini, bukan dari lama bermain.")), 1);
     note->body()->addLayout(noteRow);
     col->addWidget(note);
 
@@ -768,17 +768,17 @@ QWidget *profil(const Router &router)
     heroCopy->setSpacing(Theme::px(4));
     heroCopy->addWidget(new Eyebrow(QStringLiteral("Profil"), Tok::Mint()));
     heroCopy->addWidget(text(State::instance().name().isEmpty()
-                               ? QStringLiteral("Abel")
-                               : State::instance().name(),
-                           Type::Title, QFont::ExtraBold, Tok::Ink()));
+                                 ? QStringLiteral("Abel")
+                                 : State::instance().name(),
+                             Type::Title, QFont::ExtraBold, Tok::Ink()));
     heroCopy->addWidget(meta(QStringLiteral("%1 · bergabung Agustus 2026")
-                               .arg(State::instance().email().isEmpty()
-                                        ? QStringLiteral("abel@kampus.ac.id")
-                                        : State::instance().email())));
+                                 .arg(State::instance().email().isEmpty()
+                                          ? QStringLiteral("abel@kampus.ac.id")
+                                          : State::instance().email())));
     heroCopy->addWidget(body(QStringLiteral("Level %1 · %2 · %3 hari streak")
-                              .arg(State::instance().level())
-                              .arg(State::instance().levelName())
-                              .arg(State::instance().streak())));
+                                 .arg(State::instance().level())
+                                 .arg(State::instance().levelName())
+                                 .arg(State::instance().streak())));
     heroRow->addLayout(heroCopy, 1);
     auto *signOut = new GhostButton(QStringLiteral("Keluar"));
     QObject::connect(signOut, &QAbstractButton::clicked, signOut, [router] {
@@ -813,7 +813,7 @@ QWidget *profil(const Router &router)
         {Icon::Globe, "Bahasa", "Bahasa Indonesia"},
         {Icon::Shield, "Privasi & keamanan", "Kata sandi, sesi aktif"},
         {Icon::Info, "Tentang EtikaKu", "Versi 1.0.0"},
-    };
+        };
     const QStringList details = {
         QStringLiteral("Pengingat harian aktif setiap pukul 07.30."),
         QStringLiteral("Bahasa yang digunakan: Bahasa Indonesia."),
@@ -832,7 +832,7 @@ QWidget *profil(const Router &router)
         copy->addWidget(meta(item.note));
         line->addLayout(copy, 1);
         line->addWidget(new IconBadge(Icon::ChevronRight, QColor(0, 0, 0, 0), Tok::InkFaint(), 20),
-                      0, Qt::AlignVCenter);
+                        0, Qt::AlignVCenter);
         auto *host = new ClickableRow();
         host->setLayout(line);
         host->onClick = [title = QString::fromUtf8(item.title), message = details.at(i)] {

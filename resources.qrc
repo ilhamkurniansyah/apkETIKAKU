@@ -1,9 +1,9 @@
 <RCC>
     <qresource prefix="/">
-        <file>resources/fonts/PlusJakartaSans-Regular.ttf</file>
-        <file>resources/fonts/PlusJakartaSans-Medium.ttf</file>
-        <file>resources/fonts/PlusJakartaSans-SemiBold.ttf</file>
-        <file>resources/fonts/PlusJakartaSans-Bold.ttf</file>
-        <file>resources/fonts/PlusJakartaSans-ExtraBold.ttf</file>
+        <file>resources/fonts/AtkinsonHyperlegibleNext-Regular.ttf</file>
+        <file>resources/fonts/AtkinsonHyperlegibleNext-Medium.ttf</file>
+        <file>resources/fonts/AtkinsonHyperlegibleNext-SemiBold.ttf</file>
+        <file>resources/fonts/AtkinsonHyperlegibleNext-Bold.ttf</file>
+        <file>resources/fonts/AtkinsonHyperlegibleNext-ExtraBold.ttf</file>
     </qresource>
 </RCC>

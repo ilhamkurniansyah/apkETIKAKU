@@ -22,18 +22,18 @@ namespace Theme {
 
 QString familyName()
 {
-    static const QString family = QStringLiteral("Plus Jakarta Sans");
+    static const QString family = QStringLiteral("Atkinson Hyperlegible Next");
     return family;
 }
 
 void install()
 {
     const QStringList faces = {
-        QStringLiteral(":/resources/fonts/PlusJakartaSans-Regular.ttf"),
-        QStringLiteral(":/resources/fonts/PlusJakartaSans-Medium.ttf"),
-        QStringLiteral(":/resources/fonts/PlusJakartaSans-SemiBold.ttf"),
-        QStringLiteral(":/resources/fonts/PlusJakartaSans-Bold.ttf"),
-        QStringLiteral(":/resources/fonts/PlusJakartaSans-ExtraBold.ttf"),
+        QStringLiteral(":/resources/fonts/AtkinsonHyperlegibleNext-Regular.ttf"),
+        QStringLiteral(":/resources/fonts/AtkinsonHyperlegibleNext-Medium.ttf"),
+        QStringLiteral(":/resources/fonts/AtkinsonHyperlegibleNext-SemiBold.ttf"),
+        QStringLiteral(":/resources/fonts/AtkinsonHyperlegibleNext-Bold.ttf"),
+        QStringLiteral(":/resources/fonts/AtkinsonHyperlegibleNext-ExtraBold.ttf"),
     };
     QString family;
     for (const QString &face : faces) {

@@ -9,25 +9,25 @@
 namespace Tok {
 
 inline const QColor Ink()      { return QColor(0x12, 0x2D, 0x4D); }  // navy, headings + footer
-inline const QColor InkSoft()  { return QColor(0x4A, 0x5F, 0x78); }  // body copy
-inline const QColor InkMuted() { return QColor(0x6E, 0x7E, 0x92); }  // captions, meta
-inline const QColor InkFaint() { return QColor(0x96, 0xA4, 0xB4); }  // placeholders
+inline const QColor InkSoft()  { return QColor(0x35, 0x48, 0x5F); }  // body copy
+inline const QColor InkMuted() { return QColor(0x4F, 0x60, 0x77); }  // captions, meta
+inline const QColor InkFaint() { return QColor(0x68, 0x78, 0x90); }  // placeholders
 
 inline const QColor Canvas()   { return QColor(0xF3, 0xF7, 0xFB); }  // page ground
 inline const QColor Surface()  { return QColor(0xFF, 0xFF, 0xFF); }  // cards
 inline const QColor SurfaceAlt(){ return QColor(0xF6, 0xF9, 0xFC); }
-inline const QColor Line()     { return QColor(0xE3, 0xEA, 0xF2); }  // hairline
-inline const QColor LineSoft() { return QColor(0xEE, 0xF3, 0xF8); }
+inline const QColor Line()     { return QColor(0xD3, 0xDE, 0xEA); }  // hairline
+inline const QColor LineSoft() { return QColor(0xE4, 0xEC, 0xF4); }
 
-inline const QColor Accent()   { return QColor(0xFF, 0x8A, 0x33); }  // primary action
-inline const QColor AccentHi() { return QColor(0xF9, 0x7B, 0x1E); }
+inline const QColor Accent()   { return QColor(0xC2, 0x54, 0x0A); }  // primary action
+inline const QColor AccentHi() { return QColor(0xA8, 0x46, 0x05); }
 inline const QColor AccentSoft(){ return QColor(0xFF, 0xF1, 0xDF); }
 
-inline const QColor Mint()     { return QColor(0x0E, 0xA5, 0x7F); }  // progress, success
+inline const QColor Mint()     { return QColor(0x07, 0x7A, 0x5C); }  // progress, success
 inline const QColor MintSoft() { return QColor(0xE7, 0xF8, 0xF1); }
 inline const QColor MintLine() { return QColor(0xC7, 0xEC, 0xDC); }
 
-inline const QColor Peach()    { return QColor(0xD9, 0x77, 0x2B); }
+inline const QColor Peach()    { return QColor(0xA4, 0x56, 0x0F); }
 inline const QColor PeachSoft(){ return QColor(0xFD, 0xEE, 0xDE); }
 
 inline const QColor Lilac()    { return QColor(0x6D, 0x4E, 0xA8); }
@@ -43,7 +43,7 @@ inline const QColor Warn()     { return QColor(0xB2, 0x5F, 0x11); }
 inline const QColor WarnSoft() { return QColor(0xFF, 0xF4, 0xE2); }
 inline const QColor WarnLine() { return QColor(0xF6, 0xDF, 0xBB); }
 
-inline const QColor Gold()     { return QColor(0xC8, 0x93, 0x1B); }
+inline const QColor Gold()     { return QColor(0x8A, 0x61, 0x08); }
 }  // namespace Tok
 
 // Type ramp. Sizes follow the comp at a 1.0 device pixel ratio; the app scales
@@ -54,14 +54,14 @@ inline constexpr int Display = 34;
 inline constexpr int Title = 26;
 inline constexpr int Headline = 20;
 inline constexpr int Subhead = 16;
-inline constexpr int Body = 14;
-inline constexpr int Small = 13;
-inline constexpr int Tiny = 11;
+inline constexpr int Body = 15;
+inline constexpr int Small = 14;
+inline constexpr int Tiny = 12;
 }  // namespace Type
 
 namespace Theme {
 
-// Loads the bundled Plus Jakarta Sans faces and applies app-wide defaults.
+// Loads the bundled Atkinson Hyperlegible Next faces and applies app-wide defaults.
 void install();
 
 // Global UI scale, derived from the screen DPI and the window size.

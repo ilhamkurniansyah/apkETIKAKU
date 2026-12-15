@@ -121,7 +121,7 @@ QWidget *valueCard(const Simulation &simulation)
     auto *copy = new QVBoxLayout();
     copy->setContentsMargins(0, 0, 0, 0);
     copy->setSpacing(Theme::px(3));
-    copy->addWidget(labelled(QStringLiteral("Nilai etika"), Type::Tiny, QFont::Bold, Tok::Mint()));
+    copy->addWidget(labelled(QStringLiteral("Nilai etika"), Type::Tiny, QFont::Bold, QColor(0x5E, 0xE0, 0xB8)));
     copy->addWidget(text(simulation.valueName, Type::Headline, QFont::Bold, Qt::white));
     copy->addWidget(text(simulation.valueLine, Type::Small, QFont::Normal,
                          QColor(0xC6, 0xD6, 0xE6)));
@@ -154,7 +154,7 @@ QWidget *simulasi(const Router &router)
                                              "Setiap pilihan memperlihatkan konsekuensinya sendiri — "
                                              "tidak ada yang dinilai sebelum kamu mencoba."),
                               QStringLiteral("%1 skenario · 3 menit per kasus")
-                              .arg(Data::simulations().size())));
+                                  .arg(Data::simulations().size())));
 
     auto *feature = plainCard(26);
     feature->setTint(QColor(0xF7, 0xF4, 0xFD));
@@ -421,7 +421,7 @@ QWidget *simulasiDetail(const Router &router)
         num->setStyleSheet(QStringLiteral("background: %1; color: %2; border-radius: %3px;")
                                .arg(Tok::SurfaceAlt().name(), Tok::Lilac().name(),
                                     QString::number(Theme::px(7))));
-num->setAttribute(Qt::WA_StyledBackground, true);
+        num->setAttribute(Qt::WA_StyledBackground, true);
         line->addWidget(num, 0, Qt::AlignTop);
         QLabel *value = text(step, Type::Small, QFont::Normal, Tok::InkSoft());
         value->setWordWrap(true);
@@ -486,8 +486,8 @@ QWidget *simulasiHasil(const Router &router)
     heroCopy->setSpacing(Theme::px(10));
     heroCopy->addWidget(new Eyebrow(QStringLiteral("Hasil simulasi"), best ? Tok::Mint() : Tok::Warn()));
     QLabel *title = text(best ? QStringLiteral("Kamu memilih untuk jujur")
-                               : QStringLiteral("Pilihan itu menyisakan risiko"),
-                          Type::Title, QFont::ExtraBold, Tok::Ink());
+                              : QStringLiteral("Pilihan itu menyisakan risiko"),
+                         Type::Title, QFont::ExtraBold, Tok::Ink());
     title->setWordWrap(true);
     heroCopy->addWidget(title);
     QLabel *leadCopy = text(choice.feedback, Type::Body, QFont::Normal, Tok::InkSoft());
@@ -505,7 +505,7 @@ QWidget *simulasiHasil(const Router &router)
     points->setStyleSheet(QStringLiteral("background: %1; border-radius: %2px;")
                               .arg(Tok::AccentSoft().name(), QString::number(Theme::px(16))));
 
-        points->setAttribute(Qt::WA_StyledBackground, true);
+    points->setAttribute(Qt::WA_StyledBackground, true);
     chips->addWidget(points);
     chips->addWidget(new SparkleChip(QStringLiteral("Simulasi selesai")));
     chips->addStretch(1);
@@ -562,7 +562,7 @@ QWidget *simulasiHasil(const Router &router)
                                .arg(Tok::MintSoft().name(), Tok::Mint().name(),
                                     QString::number(Theme::px(9))));
 
-    num->setAttribute(Qt::WA_StyledBackground, true);
+        num->setAttribute(Qt::WA_StyledBackground, true);
         line->addWidget(num, 0, Qt::AlignTop);
         auto *copy = new QVBoxLayout();
         copy->setContentsMargins(0, 0, 0, 0);

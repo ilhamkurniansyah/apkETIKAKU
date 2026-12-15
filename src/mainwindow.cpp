@@ -1,3 +1,4 @@
+#include <QCoreApplication>
 #include "mainwindow.h"
 
 #include <QCloseEvent>

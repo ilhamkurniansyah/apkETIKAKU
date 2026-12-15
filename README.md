@@ -11,7 +11,7 @@ EtikaKu berisi 24 materi, kuis, 12 simulasi situasi, dan 30 tantangan harian. Pr
 - Kuis dinilai otomatis dengan ringkasan jawaban
 - Simulasi dengan tiga pilihan sikap dan konsekuensi masing-masing
 - Tantangan harian yang bisa ditandai selesai, dengan poin dan streak
-- Font Plus Jakarta Sans yang dibundel, 33 ikon vektor gambar sendiri
+- Font Atkinson Hyperlegible Next yang dibundel, 33 ikon vektor gambar sendiri
 - Mode `--selftest` dan `--capture` untuk verifikasi
 
 ## Build
